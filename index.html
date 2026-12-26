@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Ld+0+aznEEottYeKw/uQHI9zmfRgHoQHvTJqlsHysYU='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' data: blob: https://*.supabase.co https://api.onesignal.com; media-src data: blob: https://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-burhnRYkoi4fVzUq6nSYDb63r+zBGH/KIAtfNA7EAOk='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' data: blob: https://*.supabase.co https://api.onesignal.com; media-src data: blob: https://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
 
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>رفاد</title>
@@ -1538,6 +1538,7 @@ function calc(){const s=sub(),disc=coupon?Math.round(s*coupon.pct/100):0,fee=S.f
 const SITEU=(window.RAFAD_SITE||(/^https:$/.test(location.protocol)?location.origin+location.pathname:''));
 function waMsg(o){return [`طلب جديد #${o.no} من ${S.brand.name}`,...(okPin(o.pin)?[`كود الاستلام: ${o.pin}`]:[]),`الاسم: ${o.name}`,`الهاتف: ${o.phone}`,`العنوان: ${o.city} – ${o.address}`,...(o.notes?['ملاحظات: '+o.notes]:[]),'المنتجات:',...o.items.map(i=>'• '+i),...(o.ddisc?[`عروض الكمية: -${fmt(o.ddisc)}`]:[]),`المجموع: ${fmt(o.sub)}`,...(o.disc?[`خصم (${o.code}): -${fmt(o.disc)}`]:[]),...(o.pdisc?[`خصم النقاط: -${fmt(o.pdisc)}`]:[]),...(o.gift?[`🎁 تغليف هدية: ${fmt(o.gift)}`+(o.giftMsg?` – البطاقة: «${o.giftMsg}»`:'')]:[]),`التوصيل: ${fmt(o.fee)}`,`الإجمالي: ${fmt(o.total)}`,'الدفع: نقداً عند الاستلام',...(SITEU?['','افتح الطلب (لصاحب المتجر):',SITEU+'#o'+o.no]:[])].join('\n');}
 function submit(viaWa){
+ if(S.wa)viaWa=true;
  let ok=setErr('e-name',(form.name||'').trim().length<3?'اكتب الاسم':'');
  ok=setErr('e-phone',/^07\d{9}$/.test(lat(form.phone))?'':'رقم عراقي من 11 رقماً يبدأ بـ 07')&&ok;
  ok=setErr('e-address',(form.address||'').trim().length<4?'اكتب العنوان':'')&&ok;
